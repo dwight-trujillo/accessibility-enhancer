@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo AccessibilityEnhancer</title>
+</head>
+<body>
+  <h1>Prueba de AccessibilityEnhancer</h1>
+  <img src="https://via.placeholder.com/150" alt="">
+  <button onclick="alert('click')">Botón sin texto</button>
+  <p style="color: #888; background: #fff;">Texto con bajo contraste</p>
+
+  <!-- Incluir la librería -->
+  <script src="../src/accessibility-enhancer.js"></script>
+  <script>
+    // Inicializar con configuración
+    const a11y = new AccessibilityEnhancer({
+      autoFix: true,
+      showOverlay: true,
+      reportToConsole: true
+    });
+
+    // Opcional: mostrar panel de control con Alt+P
+    window.addEventListener('keydown', (e) => {
+      if (e.altKey && e.key === 'p') {
+        e.preventDefault();
+        a11y.toggleControlPanel();
+      }
+    });
+  </script>
+</body>
+</html>
