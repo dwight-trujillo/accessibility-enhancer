@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo de AccessibilityEnhancer</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .problem { margin: 20px 0; padding: 10px; border: 1px solid #ccc; }
+        button { padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>AccessibilityEnhancer en acción</h1>
+    <p>Esta página contiene varios problemas de accesibilidad. La clase los detectará y corregirá automáticamente.</p>
+
+    <div class="problem">
+        <h2>Imagen sin alt</h2>
+        <img src="https://via.placeholder.com/150" width="150" height="150">
+    </div>
+
+    <div class="problem">
+        <h2>Botón vacío</h2>
+        <button onclick="alert('click')"></button>
+    </div>
+
+    <div class="problem">
+        <h2>Texto con bajo contraste</h2>
+        <p style="color: #888; background: #fff;">Este texto apenas se distingue del fondo.</p>
+    </div>
+
+    <div class="problem">
+        <h2>Elemento clickeable no focuseable</h2>
+        <div onclick="alert('click')" style="padding:10px; background:#eee;">Haz clic aquí (pero no con teclado)</div>
+    </div>
+
+    <!-- Incluir el script desde el repositorio -->
+    <script src="../src/accessibility-enhancer.js"></script>
+    <script>
+        // Inicializar con overlay activado para que se vean los highlights
+        const a11y = new AccessibilityEnhancer({
+            autoFix: true,
+            showOverlay: true,
+            reportToConsole: true
+        });
+
+        // Atajo para abrir panel de control (Alt+P)
+        window.addEventListener('keydown', (e) => {
+            if (e.altKey && e.key === 'p') {
+                e.preventDefault();
+                a11y.toggleControlPanel();
+            }
+        });
+    </script>
+
+    <p><strong>Instrucciones:</strong> Verás los elementos problemáticos resaltados. Si la corrección automática está activada, algunos problemas se arreglarán al instante (p.ej., el botón vacío recibirá un aria-label). Puedes abrir el panel con <kbd>Alt+P</kbd> y generar un reporte.</p>
+</body>
+</html>
